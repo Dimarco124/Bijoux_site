@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bijoux d'Éternité | Créations Romantiques & Uniques</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        /* Variables CSS - Palette raffinée */
+        :root {
+            --rose-poudre: #f8e0e6;
+            --rose-vintage: #e8b4bc;
+            --rose-romantique: #d46a7e;
+            --rouge-passion: #a70f3a;
+            --rouge-sombre: #ef0959;
+            --or-pale: #e8d8b6;
+            --or-clair: #d4b483;
+            --or: #d09740;
+            --or-fonce: #654415;
+            --blanc-creme: #faf7f2;
+            --blanc: #ffffff;
+            --noir-doux: #2c2c2c;
+            --gris-clair: #f5f0e8;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --ombre-legere: 0 10px 30px rgba(156, 44, 83, 0.08);
+            --ombre-portee: 0 15px 40px rgba(156, 44, 83, 0.12);
+        }
+
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--noir-doux);
+            background-color: var(--blanc-creme);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--rouge-sombre);
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--or), transparent);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--rose-romantique);
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rose-romantique), var(--rouge-passion));
+            color: var(--blanc);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: var(--ombre-legere);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--rouge-passion), var(--rose-romantique));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-or {
+            background: linear-gradient(135deg, var(--or), var(--or-fonce));
+            color: var(--blanc);
+        }
+
+        .btn-or::before {
+            background: linear-gradient(135deg, var(--or-fonce), var(--or));
+        }
+
+        .btn-panier {
+            padding: 12px 25px;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, var(--or-clair), var(--or));
+        }
+
+        /* Header élégant */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .header-scrolled {
+            padding: 15px 0;
+            box-shadow: 0 10px 30px rgba(156, 44, 83, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--rouge-sombre);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--or);
+            margin-left: 5px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            color: var(--or);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            font-weight: bold;
+            color: var(--rouge-sombre);
+            position: relative;
+            padding: 5px 0;
+            font-size: 1.05rem;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--or);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--or-fonce);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .panier-icon {
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--rouge-sombre);
+            cursor: pointer;
+        }
+
+        .panier-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--rouge-passion);
+            color: var(--blanc);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--rouge-sombre);
+            cursor: pointer;
+        }
+
+        /* Hero section - Bannière principale */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(248, 224, 230, 0.9)), url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 30px;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--rouge-sombre);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--rose-romantique);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Section collection */
+        .collection {
+            padding: 100px 0;
+            background-color: var(--blanc);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--blanc);
+            color: var(--rouge-sombre);
+            border: 2px solid var(--rose-vintage);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--rose-romantique);
+            color: var(--blanc);
+            border-color: var(--rose-romantique);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .collection-card {
+            background-color: var(--blanc);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--ombre-legere);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--or);
+            color: var(--blanc);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .card-image {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .collection-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--rouge-sombre);
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            color: var(--or-fonce);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            color: var(--noir-doux);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Section étapes */
+        .etapes {
+            padding: 100px 0;
+            background-color: var(--gris-clair);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .etapes::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e8b4bc' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .etapes-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .etapes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .etape-card {
+            background-color: var(--blanc);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--ombre-legere);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .etape-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .etape-icon {
+            font-size: 2.5rem;
+            color: var(--or);
+            margin-bottom: 20px;
+        }
+
+        .etape-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 4rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--rose-poudre);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .etape-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--rouge-sombre);
+        }
+
+        /* Section à propos */
+        .about {
+            padding: 100px 0;
+            background-color: var(--blanc);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--ombre-portee);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: var(--rouge-sombre);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--noir-doux);
+            font-size: 1.1rem;
+        }
+
+        /* Section contact */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--rose-poudre);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-item {
+            background-color: var(--blanc);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--ombre-legere);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--or);
+            margin-top: 5px;
+        }
+
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--rouge-sombre);
+        }
+
+        /* Panier latéral */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 44, 44, 0.7);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            }
+
+            .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            background-color: var(--blanc-creme);
+            z-index: 2001;
+            transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+            }
+
+            .cart-sidebar.active {
+            right: 0;
+            }
+
+            .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            background-color: var(--blanc);
+            border-bottom: 1px solid var(--rose-poudre);
+            flex-shrink: 0;
+            }
+
+            .cart-header h2 {
+            font-size: 1.8rem;
+            color: var(--rouge-sombre);
+            margin: 0;
+            }
+
+            .close-cart {
+            background: none;
+            border: none;
+            color: var(--rouge-sombre);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            }
+
+            .close-cart:hover {
+            background-color: var(--rose-poudre);
+            color: var(--or);
+            transform: rotate(90deg);
+            }
+
+            .cart-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            }
+
+            .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--rose-romantique);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            }
+
+            .cart-empty i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--rose-poudre);
+            }
+
+            .cart-empty p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            }
+
+            .cart-empty .btn {
+            max-width: 250px;
+            }
+
+            .cart-item {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            border-bottom: 1px solid var(--rose-poudre);
+            gap: 15px;
+            align-items: center;
+            }
+
+            .cart-item:last-child {
+            border-bottom: none;
+            }
+
+            .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            }
+
+            .cart-item-details {
+            flex: 1;
+            min-width: 200px;
+            }
+
+            .cart-item-name {
+            font-weight: 600;
+            color: var(--rouge-sombre);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            line-height: 1.3;
+            }
+
+            .cart-item-price {
+            color: var(--or-fonce);
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            }
+
+            .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            }
+
+            .quantity-btn {
+            width: 32px;
+            height: 32px;
+            background-color: var(--blanc);
+            border: 2px solid var(--rose-poudre);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rouge-sombre);
+            font-weight: bold;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            }
+
+            .quantity-btn:hover {
+            background-color: var(--rose-poudre);
+            border-color: var(--rose-romantique);
+            }
+
+            .cart-item-quantity span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            }
+
+            .cart-item-remove {
+            color: var(--rose-romantique);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            }
+
+            .cart-item-remove:hover {
+            color: var(--rouge-passion);
+            }
+
+            .cart-item-remove i {
+            font-size: 0.9rem;
+            }
+
+            .cart-footer {
+            padding: 25px;
+            background-color: var(--blanc);
+            border-top: 2px solid var(--rose-poudre);
+            flex-shrink: 0;
+            }
+
+            .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--rouge-sombre);
+            margin-bottom: 25px;
+            }
+
+            .cart-total-price {
+            color: var(--or-fonce);
+            font-size: 1.5rem;
+            }
+
+            .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            }
+
+            .cart-actions .btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+            }
+
+            /* Responsive pour le panier */
+            @media (max-width: 768px) {
+            .cart-sidebar {
+                max-width: 100%;
+                right: -100%;
+            }
+            
+            .cart-header {
+                padding: 20px;
+            }
+            
+            .cart-header h2 {
+                font-size: 1.6rem;
+            }
+            
+            .cart-body {
+                padding: 15px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .cart-item-img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .cart-item-details {
+                width: 100%;
+                min-width: unset;
+            }
+            
+            .cart-item-name {
+                font-size: 1.2rem;
+            }
+            
+            .cart-item-price {
+                font-size: 1.2rem;
+            }
+            
+            .cart-item-quantity {
+                justify-content: center;
+            }
+            
+            .quantity-btn {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .cart-item-quantity span {
+                font-size: 1.2rem;
+            }
+            
+            .cart-footer {
+                padding: 20px;
+            }
+            
+            .cart-total {
+                font-size: 1.2rem;
+            }
+            
+            .cart-total-price {
+                font-size: 1.4rem;
+            }
+            
+            .cart-actions {
+                gap: 12px;
+            }
+            }
+
+            @media (max-width: 480px) {
+            .cart-header {
+                padding: 15px;
+            }
+            
+            .cart-header h2 {
+                font-size: 1.4rem;
+            }
+            
+            .close-cart {
+                width: 36px;
+                height: 36px;
+                font-size: 1.3rem;
+            }
+            
+            .cart-empty {
+                padding: 40px 15px;
+            }
+            
+            .cart-empty i {
+                font-size: 3rem;
+            }
+            
+            .cart-empty p {
+                font-size: 1rem;
+            }
+            
+            .cart-item {
+                padding: 15px 10px;
+            }
+            
+            .cart-item-img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .cart-item-name {
+                font-size: 1.1rem;
+            }
+            
+            .cart-footer {
+                padding: 15px;
+            }
+            
+            .cart-total {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            
+            .cart-total-price {
+                font-size: 1.3rem;
+            }
+            }
+
+        /* Footer */
+        footer {
+            background-color: var(--rouge-sombre);
+            color: var(--blanc-creme);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--or-pale);
+            margin-bottom: 20px;
+        }
+
+        .footer-desc {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: var(--rose-poudre);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--blanc-creme);
+        }
+
+        .social-icon:hover {
+            background-color: var(--or);
+            color: var(--rouge-sombre);
+            transform: translateY(-5px);
+        }
+
+        .footer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--or-pale);
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--rose-poudre);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--or-pale);
+            padding-left: 5px;
+        }
+
+        .footer-contact li {
+            margin-bottom: 15px;
+            color: var(--rose-poudre);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: var(--or-pale);
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--rose-poudre);
+            font-size: 0.9rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--rose-romantique), var(--rouge-passion));
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: var(--ombre-portee);
+            z-index: 9999;
+            font-weight: 500;
+            transform: translateX(400px);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+
+            .hero-title {
+                font-size: 3.8rem;
+            }
+            
+            .about-content {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 1050px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--blanc);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 60px;
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .hero-title {
+                font-size: 3.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.8rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-image {
+                order: 2;
+            }
+
+            .about-text {
+                order: 1;
+            }
+
+            .cart-sidebar {
+                max-width: 100%;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+        }
+
+        /* Pour les écrans jusqu'à 768px */
+        @media (max-width: 768px) {
+        .cart-sidebar {
+            max-width: 100%;
+        }
+        
+        .cart-item {
+            grid-template-columns: 1fr;
+            gap: 15px;
+            text-align: center;
+        }
+        
+        .cart-item-img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+        
+        .cart-item-details {
+            align-items: center;
+        }
+        
+        .cart-item-name {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .cart-item-price {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .cart-item-quantity {
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .cart-item-remove {
+            text-align: center;
+        }
+        
+        .cart-header {
+            padding: 20px;
+        }
+        
+        .cart-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .cart-body {
+            padding: 20px;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+        }
+        
+        .cart-total {
+            font-size: 1.3rem;
+        }
+        
+        .cart-total-price {
+            font-size: 1.5rem;
+        }
+        
+        .cart-actions {
+            flex-direction: column;
+        }
+        
+        .cart-actions .btn {
+            width: 100%;
+        }
+        }
+
+        /* Pour les très petits écrans (jusqu'à 480px) */
+        @media (max-width: 480px) {
+        .cart-sidebar {
+            max-width: 100%;
+        }
+        
+        .cart-item {
+            padding: 15px 0;
+        }
+        
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .cart-empty i {
+            font-size: 3rem;
+        }
+        
+        .cart-empty p {
+            font-size: 1rem;
+        }
+        
+        .cart-header {
+            padding: 15px;
+        }
+        
+        .cart-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .close-cart {
+            font-size: 1.3rem;
+        }
+        
+        .cart-total {
+            flex-direction: column;
+            text-align: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+        }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-gem logo-icon"></i>
+                Bijoux<span>d'Éternité</span>
+            </a>
+            
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#collection">Collection</a></li>
+                    <li><a href="#etapes">Comment commander</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="panier-icon" id="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="panier-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Panier latéral -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Votre Panier</h2>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <!-- Contenu du panier ajouté dynamiquement -->
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display: none;">
+            <div class="cart-total">
+                <span>Total :</span>
+                <span class="cart-total-price" id="cart-total-price">0 FCFA</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn" id="clear-cart">Vider le panier</button>
+                <button class="btn btn-or" id="generate-order">Générer & Commander</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">L'Art de l'Amour en Bijoux</h1>
+            <p class="hero-subtitle">Des créations uniques, forgées avec passion, pour célébrer chaque moment d'exception</p>
+            <div class="hero-btns">
+                <a href="#collection" class="btn">Découvrir la collection</a>
+                <a href="https://wa.me/2250554356019" target="_blank" class="btn btn-or">
+                    <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <h2 class="section-title">Notre Collection Exquise</h2>
+            <p class="section-subtitle">Chaque pièce est une œuvre d'art, conçue avec minutie et amour pour sublimer votre élégance naturelle</p>
+            
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="bagues">Bagues</button>
+                <button class="filter-btn" data-filter="colliers">Colliers</button>
+                <button class="filter-btn" data-filter="bracelets">Bracelets</button>
+                <button class="filter-btn" data-filter="promotions">Promotions</button>
+            </div>
+            
+            <div class="collection-grid" id="collection-grid">
+                <!-- Produits ajoutés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Étapes Section -->
+    <section class="etapes" id="etapes">
+        <div class="container etapes-content">
+            <h2 class="section-title">Comment Commander</h2>
+            <p class="section-subtitle">Un processus simple et élégant pour recevoir vos bijoux précieux</p>
+            
+            <div class="etapes-grid">
+                <div class="etape-card">
+                    <div class="etape-number">1</div>
+                    <div class="etape-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="etape-title">Explorez</h3>
+                    <p>Parcourez notre collection exclusive et sélectionnez les bijoux qui vous correspondent</p>
+                </div>
+                
+                <div class="etape-card">
+                    <div class="etape-number">2</div>
+                    <div class="etape-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3 class="etape-title">Ajoutez au panier</h3>
+                    <p>Ajoutez vos bijoux favoris à votre panier et ajustez les quantités selon vos envies</p>
+                </div>
+                
+                <div class="etape-card">
+                    <div class="etape-number">3</div>
+                    <div class="etape-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3 class="etape-title">Générez votre commande</h3>
+                    <p>Créez une image récapitulative de votre panier avec un simple clic</p>
+                </div>
+                
+                <div class="etape-card">
+                    <div class="etape-number">4</div>
+                    <div class="etape-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="etape-title">Finalisez sur WhatsApp</h3>
+                    <p>Envoyez votre commande via WhatsApp pour une prise en charge rapide et personnalisée</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos Section -->
+    <section class="about" id="about">
+        <div class="container about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Artisan bijoutier">
+            </div>
+            
+            <div class="about-text">
+                <h2>Notre Histoire d'Excellence</h2>
+                <p>Depuis plus d'une décennie, Bijoux d'Éternité incarne l'art de la joaillerie romantique et raffinée. Notre atelier, niché au cœur de Paris, réunit des artisans passionnés qui perpétuent un savoir-faire ancestral.</p>
+                <p>Chaque création est le fruit d'un processus méticuleux, alliant techniques traditionnelles et design contemporain. Nous sélectionnons avec exigence les matériaux les plus nobles pour garantir beauté intemporelle et qualité exceptionnelle.</p>
+                <p>Notre philosophie : créer des bijoux qui transcendent les simples accessoires pour devenir des symboles d'amour, des témoins des moments les plus précieux de votre vie.</p>
+                <a href="#contact" class="btn">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact & Rendez-vous</h2>
+            <p class="section-subtitle">Nous sommes à votre écoute pour concrétiser vos rêves les plus précieux</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <p>+225 055 435 60 19</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>Commande & consultations</p>
+                            <a href="https://wa.me/2250554356019" target="_blank" class="btn btn-or" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Nous écrire
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contact@bijoux-d-eternite.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">Bijoux d'Éternité</div>
+                    <p class="footer-desc">Créateur de bijoux romantiques et intemporels depuis 2010. Chaque pièce est une promesse d'éternité.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="https://wa.me/2250554356019" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#etapes">Comment commander</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#" id="footer-cart">Panier</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Catégories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-filter="bagues">Bagues</a></li>
+                        <li><a href="#" data-filter="colliers">Colliers</a></li>
+                        <li><a href="#" data-filter="bracelets">Bracelets</a></li>
+                        <li><a href="#" data-filter="promotions">Promotions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> +225 055 435 60 19</li>
+                        <li><i class="fas fa-envelope"></i> contact@bijoux-d-eternite.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: +225 055 435 60 19</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Bijoux d'Éternité. Tous droits réservés. | Conçu avec <i class="fas fa-heart" style="color: var(--or-pale);"></i> pour les âmes romantiques</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des produits
+        const produits = [
+            {
+                id: 1,
+                nom: "Bague Éternelle Rubis",
+                prix: 189.99,
+                categorie: "bagues",
+                description: "Bague en or blanc sertie d'un rubis éclatant, symbole d'amour éternel.",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promotion: false
+            },
+            {
+                id: 2,
+                nom: "Collier Céleste Diamants",
+                prix: 329.99,
+                categorie: "colliers",
+                description: "Collier en or rose avec pendentif en forme d'étoile sertie de diamants.",
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promotion: false
+            },
+            {
+                id: 3,
+                nom: "Bracelet Entrelacé Argent",
+                prix: 149.99,
+                categorie: "bracelets",
+                description: "Bracelet en argent massif au design entrelacé, symbole d'union et de complicité.",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promotion: false
+            },
+            {
+                id: 4,
+                nom: "Alliance Or 18 Carats",
+                prix: 449.99,
+                categorie: "bagues",
+                description: "Alliance en or jaune 18 carats, pure et élégante, pour un engagement éternel.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promotion: false
+            },
+            {
+                id: 5,
+                nom: "Collier Perle de Culture",
+                prix: 249.99,
+                categorie: "colliers",
+                description: "Collier délicat avec une perle de culture d'eau douce sur chaîne en argent.",
+                image: "data:image/webp;base64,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",
+                promotion: false
+            },
+            {
+                id: 6,
+                nom: "Bracelet Amitié Orné",
+                prix: 119.99,
+                categorie: "bracelets",
+                description: "Bracelet d'amitié tressé d'or et d'argent, orné de pierres semi-précieuses.",
+                image: "data:image/webp;base64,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",
+                promotion: false
+            },
+            {
+                id: 7,
+                nom: "Bague Cœur Promo",
+                prix: 129.99,
+                categorie: "promotions",
+                description: "Bague en argent avec cœur en rubis, en promotion exceptionnelle.",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                promotion: true
+            },
+            {
+                id: 8,
+                nom: "Collier Amour Infini",
+                prix: 279.99,
+                categorie: "colliers",
+                description: "Collier avec pendentif 'infini' en or rose, symbole d'amour sans fin.",
+                image: "https://th.bing.com/th/id/OIP.AZKYy0fx9uU0lTFYauMTGgAAAA?w=289&h=193&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+                promotion: false
+            },
+            {
+                id: 9,
+                nom: "Bracelet Amour ",
+                prix: 229.99,
+                categorie: "bracelets",
+                description: "Bracelet avec pendentif 'infini' en or rose, symbole d'amour sans fin.",
+                image: "https://th.bing.com/th/id/OIP.FCjJc4sftn86FGH9T3lYSgHaHa?w=294&h=220&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+                promotion: true
+            },
+            {
+                id: 10,
+                nom: "Bracelet Infini",
+                prix: 979.99,
+                categorie: "colliers",
+                description: "Bracelet avec pendentif 'infini' en or rose, symbole d'amour sans fin.",
+                image: "https://th.bing.com/th?q=Bracelet+Fond+Blanc&w=120&h=120&c=1&rs=1&qlt=70&o=7&cb=1&dpr=1.5&pid=InlineBlock&rm=3&mkt=en-WW&cc=CI&setlang=fr&adlt=moderate&t=1&mw=247",
+                promotion: false
+            }
+        ];
+
+        // Panier - stockage local par utilisateur/navigateur
+        let panier = JSON.parse(localStorage.getItem('bijoux_panier')) || [];
+
+        // Éléments DOM
+        const header = document.getElementById('header');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartCount = document.getElementById('cart-count');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCart = document.getElementById('close-cart');
+        const cartBody = document.getElementById('cart-body');
+        const cartFooter = document.getElementById('cart-footer');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const clearCartBtn = document.getElementById('clear-cart');
+        const generateOrderBtn = document.getElementById('generate-order');
+        const collectionGrid = document.getElementById('collection-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const footerCart = document.getElementById('footer-cart');
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Afficher les produits
+            afficherProduits('all');
+            
+            // Mettre à jour le compteur du panier
+            mettreAJourPanier();
+            
+            // Gestion du scroll header
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+            
+            // Navigation menu
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Fermer le menu au clic sur un lien
+            document.querySelectorAll('#nav-menu a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Filtres par catégorie
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Mettre à jour les boutons actifs
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Afficher les produits filtrés
+                    afficherProduits(filter);
+                });
+            });
+            
+            // Filtres depuis le footer
+            document.querySelectorAll('a[data-filter]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Activer le bouton correspondant
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active');
+                        if (b.getAttribute('data-filter') === filter) {
+                            b.classList.add('active');
+                        }
+                    });
+                    
+                    // Afficher les produits filtrés
+                    afficherProduits(filter);
+                    
+                    // Scroller vers la collection
+                    const collectionSection = document.getElementById('collection');
+                    window.scrollTo({
+                        top: collectionSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Ouvrir le panier
+            cartIcon.addEventListener('click', openCart);
+            footerCart.addEventListener('click', function(e) {
+                e.preventDefault();
+                openCart();
+            });
+            
+            // Fermer le panier
+            closeCart.addEventListener('click', closeCartSidebar);
+            cartOverlay.addEventListener('click', closeCartSidebar);
+            
+            // Vider le panier
+            clearCartBtn.addEventListener('click', function() {
+                if (panier.length === 0) return;
+                
+                if (confirm('Êtes-vous sûr de vouloir vider votre panier ?')) {
+                    panier = [];
+                    localStorage.setItem('bijoux_panier', JSON.stringify(panier));
+                    mettreAJourPanier();
+                    afficherPanier();
+                    showNotification('Panier vidé');
+                }
+            });
+            
+            // Générer commande
+            generateOrderBtn.addEventListener('click', genererCommande);
+        });
+
+        // Fonctions
+        function afficherProduits(filter) {
+            collectionGrid.innerHTML = '';
+            
+            let produitsFiltres = produits;
+            
+            if (filter !== 'all') {
+                produitsFiltres = produits.filter(produit => produit.categorie === filter);
+            }
+            
+            produitsFiltres.forEach(produit => {
+                const produitCard = document.createElement('div');
+                produitCard.className = 'collection-card';
+                produitCard.innerHTML = `
+                    ${produit.promotion ? '<div class="card-badge">Promotion</div>' : ''}
+                    <img src="${produit.image}" alt="${produit.nom}" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">${produit.nom}</h3>
+                        <p class="card-price">${produit.prix.toFixed(2)} FCFA</p>
+                        <p class="card-desc">${produit.description}</p>
+                        <button class="btn btn-panier add-to-cart" data-id="${produit.id}">
+                            <i class="fas fa-shopping-bag"></i> Ajouter au panier
+                        </button>
+                    </div>
+                `;
+                collectionGrid.appendChild(produitCard);
+            });
+            
+            // Ajouter les événements aux boutons d'ajout au panier
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    ajouterAuPanier(id);
+                });
+            });
+        }
+
+        function ajouterAuPanier(id) {
+            const produit = produits.find(p => p.id === id);
+            
+            // Vérifier si le produit est déjà dans le panier
+            const index = panier.findIndex(item => item.id === id);
+            
+            if (index !== -1) {
+                // Produit déjà dans le panier, augmenter la quantité
+                panier[index].quantite += 1;
+            } else {
+                // Ajouter le produit au panier
+                panier.push({
+                    ...produit,
+                    quantite: 1
+                });
+            }
+            
+            // Sauvegarder dans le localStorage (différent par navigateur/utilisateur)
+            localStorage.setItem('bijoux_panier', JSON.stringify(panier));
+            
+            // Mettre à jour l'affichage
+            mettreAJourPanier();
+            
+            // Afficher une notification (sans ouvrir le panier)
+            showNotification(`${produit.nom} a été ajouté à votre panier`);
+        }
+
+        function mettreAJourPanier() {
+            // Mettre à jour le compteur
+            const totalArticles = panier.reduce((total, item) => total + item.quantite, 0);
+            cartCount.textContent = totalArticles;
+            
+            // Mettre à jour l'affichage du panier s'il est ouvert
+            if (cartSidebar.classList.contains('active')) {
+                afficherPanier();
+            }
+        }
+
+        function openCart() {
+            cartOverlay.style.display = 'block';
+            cartSidebar.classList.add('active');
+            afficherPanier();
+        }
+
+        function closeCartSidebar() {
+            cartOverlay.style.display = 'none';
+            cartSidebar.classList.remove('active');
+        }
+
+        function afficherPanier() {
+            if (panier.length === 0) {
+                cartBody.innerHTML = `
+                <div class="cart-empty">
+                    <i class="fas fa-heart"></i>
+                    <p>Votre panier est vide</p>
+                    <p>Ajoutez des bijoux pour illuminer votre collection</p>
+                    <a href="#collection" class="btn" style="margin-top: 20px;">Découvrir la collection</a>
+                </div>
+                `;
+                cartFooter.style.display = 'none';
+                return;
+            }
+            
+            cartFooter.style.display = 'block';
+            
+            // Afficher les articles
+            cartBody.innerHTML = '';
+            
+            let totalPanier = 0;
+            
+            panier.forEach((item, index) => {
+                const totalItem = item.prix * item.quantite;
+                totalPanier += totalItem;
+                
+                const article = document.createElement('div');
+                article.className = 'cart-item';
+                article.innerHTML = `
+                <img src="${item.image}" alt="${item.nom}" class="cart-item-img">
+                <div class="cart-item-details">
+                    <div class="cart-item-name">${item.nom}</div>
+                    <div class="cart-item-price">${item.prix.toFixed(2)} FCFA</div>
+                    <div class="cart-item-quantity">
+                    <button class="quantity-btn minus" data-index="${index}">-</button>
+                    <span>${item.quantite}</span>
+                    <button class="quantity-btn plus" data-index="${index}">+</button>
+                    </div>
+                    <div class="cart-item-remove" data-index="${index}">
+                    <i class="fas fa-trash"></i> Supprimer
+                    </div>
+                </div>
+                `;
+                cartBody.appendChild(article);
+            });
+            
+            // Mettre à jour le total
+            cartTotalPrice.textContent = `${totalPanier.toFixed(2)} FCFA`;
+            
+            // Ajouter les événements aux boutons
+            document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                modifierQuantite(index, -1);
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                modifierQuantite(index, 1);
+                });
+            });
+            
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                supprimerDuPanier(index);
+                });
+            });
+            }
+
+        function modifierQuantite(index, changement) {
+            panier[index].quantite += changement;
+            
+            if (panier[index].quantite <= 0) {
+                panier.splice(index, 1);
+            }
+            
+            // Sauvegarder dans le localStorage
+            localStorage.setItem('bijoux_panier', JSON.stringify(panier));
+            
+            // Mettre à jour l'affichage
+            mettreAJourPanier();
+        }
+
+        function supprimerDuPanier(index) {
+            panier.splice(index, 1);
+            
+            // Sauvegarder dans le localStorage
+            localStorage.setItem('bijoux_panier', JSON.stringify(panier));
+            
+            // Mettre à jour l'affichage
+            mettreAJourPanier();
+            showNotification('Produit retiré du panier');
+        }
+
+        function genererCommande() {
+            if (panier.length === 0) {
+                showNotification('Votre panier est vide. Ajoutez des articles avant de commander.');
+                return;
+            }
+            
+            // Créer un élément pour générer l'image
+            const element = document.createElement('div');
+            element.style.backgroundColor = '#faf7f2';
+            element.style.padding = '30px';
+            element.style.borderRadius = '10px';
+            element.style.maxWidth = '500px';
+            element.style.margin = '0 auto';
+            element.style.fontFamily = "'Montserrat', sans-serif";
+            element.style.color = '#2c2c2c';
+            element.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            
+            let html = `
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <h2 style="color: #9c2c53; font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 10px;">Bijoux d'Éternité</h2>
+                    <p style="color: #c44569; font-weight: 500;">Récapitulatif de commande</p>
+                    <p style="font-size: 14px; color: #888; margin-top: 5px;">${new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+            `;
+            
+            let total = 0;
+            
+            panier.forEach(item => {
+                const totalItem = item.prix * item.quantite;
+                total += totalItem;
+                
+                html += `
+                    <div style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid #f8e0e6;">
+                        <div style="width: 70px; height: 70px; margin-right: 15px; flex-shrink: 0;">
+                            <img src="${item.image}" alt="${item.nom}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; color: #9c2c53; font-size: 16px;">${item.nom}</div>
+                            <div style="color: #666; font-size: 14px; margin-top: 5px;">Quantité: ${item.quantite}</div>
+                        </div>
+                        <div style="text-align: right; flex-shrink: 0;">
+                            <div style="font-weight: 600; color: #b8935a; font-size: 16px;">${totalItem.toFixed(2)} FCFA</div>
+                            <div style="font-size: 14px; color: #888;">${item.prix.toFixed(2)} FCFA l'unité</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+                <div style="background: linear-gradient(135deg, #f8e0e6, #e8b4bc); padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 20px; color: #9c2c53;">
+                        <span>Total de la commande :</span>
+                        <span style="color: #b8935a; font-size: 24px;">${total.toFixed(2)} FCFA</span>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 25px; color: #9c2c53; font-size: 13px;">
+                    <p>Merci pour votre confiance.</p>
+                    <p>Contact : +225 055 435 60 19</p>
+                </div>
+            `;
+            
+            element.innerHTML = html;
+            document.body.appendChild(element);
+            
+            // Générer l'image avec html2canvas
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#faf7f2'
+            }).then(canvas => {
+                // Convertir le canvas en URL de données
+                const imageData = canvas.toDataURL('image/png');
+                
+                // Télécharger automatiquement l'image
+                const link = document.createElement('a');
+                link.href = imageData;
+                link.download = `commande_bijoux_d_eternite_${Date.now()}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Afficher une notification
+                showNotification('Image générée et téléchargée. Ouverture de WhatsApp...');
+                
+                // Ouvrir WhatsApp après un court délai
+                setTimeout(() => {
+                    ouvrirWhatsAppAvecCommande();
+                }, 1000);
+                
+                // Supprimer l'élément temporaire
+                document.body.removeChild(element);
+                
+                // Fermer le panier
+                closeCartSidebar();
+                
+                // Vider le panier après commande
+                panier = [];
+                localStorage.setItem('bijoux_panier', JSON.stringify(panier));
+                mettreAJourPanier();
+                
+            }).catch(error => {
+                console.error('Erreur lors de la génération de l\'image:', error);
+                showNotification('Erreur lors de la génération de l\'image. Ouverture de WhatsApp...');
+                ouvrirWhatsAppAvecCommande();
+            });
+        }
+
+        function ouvrirWhatsAppAvecCommande() {
+            // Message simplifié sans liste des produits
+            let message = "Bonjour, je souhaite passer une commande sur Bijoux d'Éternité.\n\n";
+            message += "Voilà l'image récapitulative de ma commande avec tous les détails.\n\n";
+            message += "Merci de prendre en compte ma commande !";
+            
+            // Encoder le message pour l'URL
+            const messageEncoded = encodeURIComponent(message);
+            const url = `https://wa.me/2250554356019?text=${messageEncoded}`;
+            
+            // Ouvrir WhatsApp dans un nouvel onglet
+            window.open(url, '_blank');
+        }
+
+        function showNotification(text) {
+            // Créer une notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = text;
+            document.body.appendChild(notification);
+            
+            // Afficher la notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Cacher et supprimer la notification après 3 secondes
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
